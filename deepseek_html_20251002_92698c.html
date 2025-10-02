@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ХИМПОРТ - Каталог химического сырья и ингредиентов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a6bb3 0%, #0d4d8c 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .contacts {
+            text-align: right;
+        }
+        
+        .phone {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .email, .website {
+            margin-bottom: 5px;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .intro h1 {
+            color: #1a6bb3;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        
+        .intro p {
+            font-size: 18px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-header {
+            padding: 20px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .industrial { background-color: #2c7fb8; }
+        .food { background-color: #7fbc41; }
+        .cosmetics { background-color: #e377c2; }
+        .petroleum { background-color: #d62728; }
+        .reagents { background-color: #9467bd; }
+        
+        .category-content {
+            padding: 20px;
+        }
+        
+        .subcategory {
+            margin-bottom: 20px;
+        }
+        
+        .subcategory h4 {
+            margin-bottom: 10px;
+            color: #1a6bb3;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        .subcategory ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .subcategory li {
+            margin-bottom: 8px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .subcategory li:before {
+            content: "•";
+            color: #1a6bb3;
+            position: absolute;
+            left: 0;
+        }
+        
+        .order-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 15px 25px;
+            background-color: #e74c3c;
+            color: white;
+            text-align: center;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+        
+        .order-btn:hover {
+            background-color: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-contacts {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-contacts .phone {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contacts {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .catalog {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ХИМПОРТ</div>
+                <div class="contacts">
+                    <div class="phone">8 (800) 100-82-87</div>
+                    <div class="email">info@himport.ru</div>
+                    <div class="website">https://himport.ru/</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="intro">
+            <h1>🌐 КАТАЛОГ ХИМИЧЕСКОГО СЫРЬЯ И ИНГРЕДИЕНТОВ</h1>
+            <p>Ваш надежный партнер в мире химии. Мы предлагаем комплексное снабжение сырьем и компонентами для всех отраслей промышленности. От стандартных реагентов до эксклюзивных ингредиентов — все с гарантией качества и оперативной доставкой.</p>
+        </div>
+        
+        <div class="catalog">
+            <!-- Промышленная химия -->
+            <div class="category">
+                <div class="category-header industrial">🏭 1. ПРОМЫШЛЕННАЯ ХИМИЯ</div>
+                <div class="category-content">
+                    <p>Сырье для ключевых отраслей: металлургии, текстиля, целлюлозно-бумажной, строительной промышленности, водоподготовки и других.</p>
+                    
+                    <div class="subcategory">
+                        <h4>🧪 Кислоты</h4>
+                        <ul>
+                            <li>Серная кислота</li>
+                            <li>Соляная кислота</li>
+                            <li>Азотная кислота</li>
+                            <li>Ортофосфорная кислота</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>⚗️ Щелочи</h4>
+                        <ul>
+                            <li>Гидроксид натрия (каустическая сода)</li>
+                            <li>Гидроксид калия</li>
+                            <li>Кальцинированная сода</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🧂 Неорганические соли</h4>
+                        <ul>
+                            <li>Сульфат алюминия (коагулянт)</li>
+                            <li>Хлорид железа</li>
+                            <li>Нитрат натрия</li>
+                            <li>Карбонат натрия</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>💧 Органические растворители</h4>
+                        <ul>
+                            <li>Ацетон</li>
+                            <li>Толуол</li>
+                            <li>Ксилол</li>
+                            <li>Этилацетат</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🌫️ Промышленные газы</h4>
+                        <ul>
+                            <li>Азот</li>
+                            <li>Кислород</li>
+                            <li>Аргон</li>
+                            <li>Углекислота</li>
+                            <li>Ацетилен</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>✨ Прочее</h4>
+                        <ul>
+                            <li>Пероксид водорода</li>
+                            <li>Гипохлорит натрия</li>
+                            <li>Аммиак водный</li>
+                            <li>Формалин</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Пищевые ингредиенты -->
+            <div class="category">
+                <div class="category-header food">🍎 2. ПИЩЕВЫЕ ИНГРЕДИЕНТЫ</div>
+                <div class="category-content">
+                    <p>Высококачественные ингредиенты для производства продуктов питания и напитков. Вся продукция соответствует строгим стандартам (FCC, ГОСТ, ТР ТС).</p>
+                    
+                    <div class="subcategory">
+                        <h4>🍋 Пищевые кислоты</h4>
+                        <ul>
+                            <li>Лимонная кислота</li>
+                            <li>Молочная кислота</li>
+                            <li>Яблочная кислота</li>
+                            <li>Сорбиновая кислота (консервант)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🍯 Подсластители</h4>
+                        <ul>
+                            <li>Сорбит</li>
+                            <li>Ксилит</li>
+                            <li>Аспартам</li>
+                            <li>Сукралоза</li>
+                            <li>Стевия</li>
+                            <li>Фруктоза</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🥄 Загустители и стабилизаторы</h4>
+                        <ul>
+                            <li>Ксантановая камедь</li>
+                            <li>Гуаровая камедь</li>
+                            <li>Каррагинан</li>
+                            <li>Пектин</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🧴 Эмульгаторы</h4>
+                        <ul>
+                            <li>Соевый лецитин</li>
+                            <li>Моно- и диглицериды жирных кислот</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🍰 Разрыхлители</h4>
+                        <ul>
+                            <li>Бикарбонат натрия (сода пищевая)</li>
+                            <li>Карбонат аммония</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🔬 Аминокислоты и витамины</h4>
+                        <ul>
+                            <li>L-глутамат натрия</li>
+                            <li>Лизин</li>
+                            <li>Витамин C</li>
+                            <li>Витамины группы B</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🎨 Ароматизаторы и красители</h4>
+                        <ul>
+                            <li>Натуральные и идентичные натуральным</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Сырье для косметики и бытовой химии -->
+            <div class="category">
+                <div class="category-header cosmetics">🧴 3. СЫРЬЕ ДЛЯ КОСМЕТИКИ И БЫТОВОЙ ХИМИИ</div>
+                <div class="category-content">
+                    <p>Компоненты для создания эффективной и безопасной продукции: от средств ухода до мощных моющих составов.</p>
+                    
+                    <div class="subcategory">
+                        <h4>🧼 ПАВ (Поверхностно-активные вещества)</h4>
+                        <ul>
+                            <li>Анионные: Лаурилсульфат натрия (SLS), Лауретсульфат натрия (SLES)</li>
+                            <li>Неионогенные: Лаурет-7, Кокамидопропилбетаин</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🌿 Натуральные компоненты</h4>
+                        <ul>
+                            <li>Масло ши</li>
+                            <li>Масло жожоба</li>
+                            <li>Миндальное масло</li>
+                            <li>Экстракт алоэ вера</li>
+                            <li>Пантенол</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>💧 Эмоленты и увлажнители</h4>
+                        <ul>
+                            <li>Глицерин</li>
+                            <li>Силиконы (диметикон)</li>
+                            <li>Сквалан</li>
+                            <li>Гиалуроновая кислота</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>📏 Загустители</h4>
+                        <ul>
+                            <li>Карбомер</li>
+                            <li>Гидроксиэтилцеллюлоза (HEC)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🛡️ Консерванты</h4>
+                        <ul>
+                            <li>Бензойная кислота</li>
+                            <li>Сорбат калия</li>
+                            <li>Феноксиэтанол</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🌸 Отдушки</h4>
+                        <ul>
+                            <li>Натуральные и синтетические парфюмерные композиции</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>☀️ Специальные добавки</h4>
+                        <ul>
+                            <li>UV-фильтры (оксид цинка)</li>
+                            <li>Керамиды</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Нефтяная химия -->
+            <div class="category">
+                <div class="category-header petroleum">🛢️ 4. НЕФТЯНАЯ ХИМИЯ</div>
+                <div class="category-content">
+                    <p>Продукты переработки нефти и газа для энергетики, транспорта и технического применения.</p>
+                    
+                    <div class="subcategory">
+                        <h4>⛽ Топлива</h4>
+                        <ul>
+                            <li>Бензин</li>
+                            <li>Дизельное топливо</li>
+                            <li>Авиационный керосин</li>
+                            <li>Мазут</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>⚙️ Масла и смазки</h4>
+                        <ul>
+                            <li>Моторные масла</li>
+                            <li>Трансмиссионные масла</li>
+                            <li>Индустриальные масла</li>
+                            <li>Пластичные смазки</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🔬 Нефтехимическое сырье</h4>
+                        <ul>
+                            <li>Бензол</li>
+                            <li>Толуол</li>
+                            <li>Ксилолы</li>
+                            <li>Этилен</li>
+                            <li>Пропилен</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🧪 Нефтяные растворители</h4>
+                        <ul>
+                            <li>Уайт-спирит</li>
+                            <li>Нефрас</li>
+                            <li>Сольвент</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🕯️ Парафины и церезины</h4>
+                        <ul>
+                            <li>Парафин жидкий и твердый</li>
+                            <li>Церезин</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Химические реактивы -->
+            <div class="category">
+                <div class="category-header reagents">🔬 5. ХИМИЧЕСКИЕ РЕАКТИВЫ (Химреактивы)</div>
+                <div class="category-content">
+                    <p>Высокоочищенные вещества для научных исследований, лабораторного анализа, образования и точных производств.</p>
+                    
+                    <div class="subcategory">
+                        <h4>🧪 Кислоты «ХЧ»</h4>
+                        <ul>
+                            <li>Соляная кислота высшей чистоты</li>
+                            <li>Серная кислота высшей чистоты</li>
+                            <li>Азотная кислота высшей чистоты</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>⚗️ Щелочи «ХЧ»</h4>
+                        <ul>
+                            <li>Гидроксид натрия</li>
+                            <li>Гидроксид калия</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🧫 Соли «ХЧ»</h4>
+                        <ul>
+                            <li>Хлорид натрия</li>
+                            <li>Нитрат серебра</li>
+                            <li>Сульфат меди</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🧪 Органические реактивы</h4>
+                        <ul>
+                            <li>Хлороформ</li>
+                            <li>Гексан для ВЭЖХ</li>
+                            <li>Ацетонитрил для ВЭЖХ</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>🎨 Индикаторы</h4>
+                        <ul>
+                            <li>Фенолфталеин</li>
+                            <li>Метиловый оранжевый</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>📊 Стандарты и буферы</h4>
+                        <ul>
+                            <li>Стандартные образцы для калибровки</li>
+                            <li>Буферные растворы</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="subcategory">
+                        <h4>📈 Хроматографические материалы</h4>
+                        <ul>
+                            <li>Сорбенты для ТСХ</li>
+                            <li>Колонки для ГХ и ВЭЖХ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#" class="order-btn">ЗАКАЗАТЬ</a>
+        
+        <div class="footer-note">
+            <p>Данный каталог отражает лишь часть нашего ассортимента. Мы готовы предложить гораздо больше позиций как в наличии, так и под заказ.</p>
+        </div>
+    </div>
+    
+    <div class="footer-contacts">
+        <div class="container">
+            <div class="phone">8 (800) 100-82-87</div>
+            <p>Для консультации или заказа звоните прямо сейчас!</p>
+            <p>Наши эксперты помогут подобрать именно те продукты, которые подходят для ваших задач</p>
+            <p>Email: info@himport.ru | Сайт: https://himport.ru/</p>
+        </div>
+    </div>
+</body>
+</html>
